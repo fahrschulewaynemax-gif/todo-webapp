@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Aufgaben-Manager{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="app-title">
+      <i class="ti ti-layout-kanban" aria-hidden="true"></i>
+      Aufgaben-Manager
+    </div>
+    <div class="user-box">
+      <span class="user-name"><i class="ti ti-user-circle" aria-hidden="true"></i> {{ username }}</span>
+      <a href="{{ url_for('logout') }}" class="btn-ghost">
+        <i class="ti ti-logout-2" aria-hidden="true"></i> Abmelden
+      </a>
+    </div>
+  </div>
+
+  <div class="stat-row" id="stats"></div>
+
+  <div class="add-bar">
+    <input id="inp" type="text" placeholder="Neue Aufgabe …" autocomplete="off" maxlength="255">
+    <button class="btn-primary" id="addBtn">
+      <i class="ti ti-plus" aria-hidden="true"></i> Hinzufügen
+    </button>
+  </div>
+
+  <div class="cols">
+    <div class="col-open">
+      <div class="col-header">
+        <span class="col-label"><i class="ti ti-circle-dot" aria-hidden="true"></i> Offen</span>
+        <span class="col-count" id="cnt-open">0</span>
+      </div>
+      <div class="col-body" id="col-open"></div>
+    </div>
+
+    <div class="col-wip">
+      <div class="col-header">
+        <span class="col-label"><i class="ti ti-loader" aria-hidden="true"></i> In Bearbeitung</span>
+        <span class="col-count" id="cnt-in_progress">0</span>
+      </div>
+      <div class="col-body" id="col-in_progress"></div>
+    </div>
+
+    <div class="col-done">
+      <div class="col-header">
+        <span class="col-label"><i class="ti ti-circle-check" aria-hidden="true"></i> Fertig</span>
+        <span class="col-count" id="cnt-done">0</span>
+      </div>
+      <div class="col-body" id="col-done"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

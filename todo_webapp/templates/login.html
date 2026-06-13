@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Anmelden – Aufgaben-Manager{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <i class="ti ti-layout-kanban" aria-hidden="true"></i>
+    </div>
+    <h1>Willkommen zurück</h1>
+    <p class="auth-subtitle">Melde dich an, um deine Aufgaben zu sehen.</p>
+
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+      <label for="username">Benutzername</label>
+      <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+
+      <label for="password">Passwort</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+      <button type="submit" class="btn-primary btn-block">
+        <i class="ti ti-login-2" aria-hidden="true"></i> Anmelden
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Noch kein Konto? <a href="{{ url_for('register') }}">Jetzt registrieren</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
