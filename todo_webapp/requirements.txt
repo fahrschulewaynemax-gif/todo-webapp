@@ -1,4 +1,2 @@
-# Diese App benoetigt nur Flask selbst (Werkzeug & Jinja2 sind Teil von Flask).
-# Authentifizierung laeuft ueber Flask-Sessions + Werkzeug-Passwort-Hashing.
-# Datenspeicherung ueber die sqlite3-Standardbibliothek (database.py).
-Flask>=3.0
+ Flask>=3.0
+   gunicorn>=21.0
